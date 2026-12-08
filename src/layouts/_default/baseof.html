@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if not .IsHome }}{{ .Title }} — {{ end }}{{ .Site.Title }}</title>
+  {{ $style := resources.Get "css/style.css" | minify }}
+  <link rel="stylesheet" href="{{ $style.Permalink }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ "/" | relURL }}" class="brand">
+        <span class="brand-title">{{ .Site.Title }}</span>
+      </a>
+      <nav class="main-nav">
+        <a href="{{ "/" | relURL }}">Accueil</a>
+        <a href="{{ "/#sections" | relURL }}">Nos sections</a>
+        <a href="{{ "/#adhesion" | relURL }}" class="btn-nav">Adhérer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>{{ .Site.Title }}</strong> — Association d'éducation populaire 100 % bénévole (affiliée FFR 31-65)</p>
+      <p>{{ .Site.Params.adresse }}</p>
+    </div>
+  </footer>
+</body>
+</html>

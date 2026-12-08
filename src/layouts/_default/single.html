@@ -1,0 +1,31 @@
+{{ define "main" }}
+<article class="section-detail">
+  <div class="section-banner" style="background-color: {{ .Params.color | default "#3b82f6" }};">
+    <div class="container">
+      <a href="{{ "/" | relURL }}" class="back-link">← Retour à l'accueil</a>
+      {{ if .Params.badge }}<span class="badge-light">{{ .Params.badge }}</span>{{ end }}
+      <h1>{{ .Title }}</h1>
+      <p class="lead">{{ .Params.summary }}</p>
+    </div>
+  </div>
+
+  <div class="container detail-grid">
+    <div class="detail-content">
+      {{ .Content }}
+    </div>
+
+    <aside class="detail-sidebar">
+      <div class="info-box" style="border-left: 5px solid {{ .Params.color | default "#3b82f6" }};">
+        <h3>Infos pratiques</h3>
+        <ul>
+          {{ with .Params.referents }}<li><strong>Référents :</strong> {{ . }}</li>{{ end }}
+          {{ with .Params.horaires }}<li><strong>Quand :</strong> {{ . }}</li>{{ end }}
+          {{ with .Params.lieu }}<li><strong>Où :</strong> {{ . }}</li>{{ end }}
+          {{ with .Params.tarif }}<li><strong>Tarif :</strong> {{ . }}</li>{{ end }}
+        </ul>
+        <a href="{{ "/#adhesion" | relURL }}" class="btn-primary btn-block">S'inscrire au Foyer Rural</a>
+      </div>
+    </aside>
+  </div>
+</article>
+{{ end }}

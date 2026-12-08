@@ -1,0 +1,91 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="container">
+    <h1>Bienvenue au {{ .Site.Title }}</h1>
+    <p class="slogan">« {{ .Site.Params.slogan }} »</p>
+    <div class="intro-text">
+      {{ .Content }}
+    </div>
+  </div>
+</section>
+
+<section id="sections" class="flower-section">
+  <div class="container">
+    <h2>Nos sections et événements</h2>
+    <p class="subtitle">Cliquez sur un pétale pour découvrir l'activité, ses horaires et ses référents.</p>
+
+    {{ $pages := where .Site.RegularPages "Section" "sections" }}
+    {{ $count := len $pages }}
+
+    <!-- Fleur SVG interactive (Desktop / Tablette) -->
+    <div class="flower-wrapper">
+      <svg viewBox="0 0 600 600" class="flower-svg" aria-label="Fleur des sections du Foyer Rural">
+        <!-- Tige et feuilles -->
+        <path d="M300 320 Q295 460 300 590" stroke="#4a7c59" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M300 470 Q240 430 220 465 Q255 495 300 470" fill="#5e9c71"/>
+        <path d="M300 510 Q360 470 380 505 Q345 535 300 510" fill="#5e9c71"/>
+
+        <!-- Pétales générés dynamiquement -->
+        {{ range $index, $page := $pages }}
+          {{ $angle := mul $index (div 360.0 $count) }}
+          <g transform="rotate({{ $angle }} 300 300)" class="petal-group">
+            <a href="{{ $page.RelPermalink }}">
+              <title>{{ $page.Title }}</title>
+              <path d="M300 265 C255 180 265 75 300 55 C335 75 345 180 300 265 Z"
+                    fill="{{ $page.Params.color | default "#3b82f6" }}"
+                    class="petal-shape"/>
+              <text x="300" y="145"
+                    text-anchor="middle"
+                    fill="#ffffff"
+                    font-size="13"
+                    font-weight="bold"
+                    transform="rotate({{ mul -1 $angle }} 300 145)">
+                {{ $page.Params.short_title | default $page.Title }}
+              </text>
+            </a>
+          </g>
+        {{ end }}
+
+        <!-- Cœur de la fleur -->
+        <circle cx="300" cy="300" r="52" fill="#f59e0b" stroke="#ffffff" stroke-width="5"/>
+        <text x="300" y="295" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Foyer Rural</text>
+        <text x="300" y="313" text-anchor="middle" fill="#ffffff" font-size="11">Saint-Léon</text>
+      </svg>
+    </div>
+
+    <!-- Cartes récapitulatives (accessibilité & mobile) -->
+    <div class="cards-grid">
+      {{ range $pages }}
+      <a href="{{ .RelPermalink }}" class="section-card" style="border-top: 6px solid {{ .Params.color | default "#3b82f6" }};">
+        {{ if .Params.badge }}<span class="badge">{{ .Params.badge }}</span>{{ end }}
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Params.summary }}</p>
+        <span class="card-link">Découvrir la section →</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section id="adhesion" class="adhesion-section">
+  <div class="container">
+    <h2>Rejoindre le Foyer Rural</h2>
+    <p>L'adhésion annuelle (valable du <strong>1er septembre au 31 août</strong>) est obligatoire pour participer aux activités et inclut la carte nationale ainsi que l'assurance de la Fédération des Foyers Ruraux 31-65.</p>
+    <div class="tarifs-grid">
+      <div class="tarif-card">
+        <h3>Adhésion Adulte (18 ans et +)</h3>
+        <div class="prix">25 € <span>/ an</span></div>
+        <p>15 € de part fédérale + 10 € pour les projets locaux du village. Accès à toutes nos sections.</p>
+      </div>
+      <div class="tarif-card">
+        <h3>Adhésion Mineur (&lt; 18 ans)</h3>
+        <div class="prix">15 € <span>/ an</span></div>
+        <p>Part fédérale uniquement (part locale offerte). Les activités jeunesse comme l'Aide aux devoirs sont ensuite gratuites.</p>
+      </div>
+    </div>
+    <div class="cta-center">
+      <a href="{{ .Site.Params.lien_adhesion }}" class="btn-primary">Adhérer en ligne</a>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,9 +1,9 @@
-baseURL = "https://foyerrural-saintleon.fr/"
+baseURL = "https://fr-stl31560.github.io/"
 languageCode = "fr-fr"
 title = "Foyer Rural de Saint-Léon"
 
 [params]
   slogan = "Votre lieu de rencontre, de partage et de projets au cœur de Saint-Léon."
   adresse = "Mairie de Saint-Léon, 31560 Saint-Léon"
-  email = "contact@foyerrural-saintleon.fr"
+  email = "foyerrural.stleon31560@gmail.com"
   lien_adhesion = "#adhesion" # Remplacer par votre lien Yapla ou HelloAsso

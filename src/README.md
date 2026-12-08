@@ -3,7 +3,7 @@
 ## Installation et test local
 
 1. Assurez-vous d'avoir installé **Hugo** (version Extended recommandée).
-2. Ouvrez un terminal dans le dossier `foyer-rural-saint-leon/`.
+2. Ouvrez un terminal dans le dossier `/Users/philippe/git/fr-stl31560/src`.
 3. Lancez le serveur de développement :
    ```bash
    hugo server -D

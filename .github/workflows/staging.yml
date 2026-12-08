@@ -1,0 +1,25 @@
+name: Déploiement Staging
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  build-and-stage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
+
+      - name: Compiler le site pour Staging
+        run: hugo --minify --baseURL "https://fr-stl31560-staging.surge.sh/"
+
+      - name: Publier sur l'URL de Staging
+        run: npx surge ./public fr-stl31560-staging.surge.sh --token ${{ secrets.SURGE_TOKEN }}

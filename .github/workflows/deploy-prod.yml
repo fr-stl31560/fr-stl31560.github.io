@@ -1,0 +1,45 @@
+name: Publication Production (/docs)
+
+on:
+  workflow_dispatch: # Déclenchement manuel par bouton après validation du staging
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-to-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code (branche staging)
+        uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+
+      - name: Fusionner staging dans main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout main
+          git merge staging --no-edit
+
+      - name: Installer Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
+
+      - name: Nettoyer et générer le build dans /docs
+        run: |
+          rm -rf docs/*
+          hugo --minify -d docs
+
+      - name: Commiter et pousser /docs sur main
+        run: |
+          git add docs/
+          if ! git diff --staged --quiet; then
+            git commit -m "Build production dans /docs"
+            git push origin main
+          else
+            echo "Aucun changement détecté dans le build."
+          fi
